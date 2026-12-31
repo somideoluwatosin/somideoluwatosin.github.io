@@ -13,7 +13,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --page:#F5F7FA; --paper:#FFFFFF; --ink:#14213D; --muted:#5B6475; --line:#D9DEE7; --line-soft:#E9EDF3;
+  --page:#FFFFFF; --band:#F3F5F8; --paper:#FFFFFF; --ink:#14213D; --muted:#5B6475; --line:#D9DEE7; --line-soft:#E9EDF3;
   --green:#107C41; --green-d:#0C5F32; --green-wash:#E7F3EC; --hi:#FFE58A; --bad:#C2410C; --bad-wash:#FDECE3;
   --display:"Bricolage Grotesque",system-ui,sans-serif; --body:"IBM Plex Sans",system-ui,sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
 }
@@ -22,7 +22,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 var(--body);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:4px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 28px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px}
 
 /* nav */
 .nav{display:flex;align-items:center;gap:28px;padding:22px 0}
@@ -37,9 +37,9 @@ a{color:inherit}
 .btn:not(.solid):hover{background:var(--ink);color:#fff}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding:48px 0 88px}
-h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,5.4vw,68px);line-height:1.02;letter-spacing:-.02em;margin:0 0 24px}
-.lede{font-size:19px;color:var(--muted);max-width:33em;margin:0 0 32px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;padding:64px 0 112px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(38px,4.6vw,56px);line-height:1.06;letter-spacing:-.015em;margin:0 0 24px}
+.lede{font-size:18px;color:var(--muted);max-width:33em;margin:0 0 32px}
 .lede strong{color:var(--ink);font-weight:600}
 .actions{display:flex;gap:12px;flex-wrap:wrap}
 .creds{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:14px}
@@ -70,16 +70,17 @@ h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,5.4vw,68px);l
 .tabs{display:flex;border-top:1px solid var(--line);background:#F3F5F8;font:13px var(--mono)}
 .tabs button{border:0;background:none;padding:8px 14px;color:var(--muted);cursor:pointer;font:inherit;border-right:1px solid var(--line)}
 .tabs button[aria-selected="true"]{background:var(--paper);color:var(--green);font-weight:500;box-shadow:inset 0 2px 0 var(--green)}
-.tabs .log{margin-left:auto;padding:8px 14px;color:var(--muted)}
+.tabs .log{margin-left:auto;padding:8px 14px;color:var(--muted);white-space:nowrap}
 .tabs .log.ok{color:var(--green)}
 
 /* sections */
-section.block{padding:72px 0;border-top:1px solid var(--line)}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.015em;line-height:1.1;margin:0 0 12px}
+section.block{padding:96px 0}
+section.band{background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(0 -100vmax)}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(28px,3vw,36px);letter-spacing:-.015em;line-height:1.1;margin:0 0 12px}
 .sub{color:var(--muted);max-width:40em;margin:0 0 40px;font-size:17px}
 
 /* featured project */
-.feature{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:28px}
 .feature .txt{padding:36px}
 .feature h3{font-family:var(--display);font-size:30px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
 .feature .kind{color:var(--green);font-weight:600;font-size:15px;margin:0 0 18px}
@@ -88,13 +89,13 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);l
 .feature .facts div{padding:14px 0 0}
 .feature .facts b{display:block;font-family:var(--display);font-size:28px;font-weight:700}
 .feature .facts span{color:var(--muted);font-size:14px}
-.lineage{background:var(--ink);color:#DCE3F0;padding:36px;font:13px/1.5 var(--mono);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.lineage{background:var(--ink);color:#DCE3F0;padding:32px 28px;font:13px/1.5 var(--mono);display:flex;flex-direction:column;justify-content:center;gap:12px}
 .lineage .lv{display:flex;align-items:flex-start;gap:10px}
 .lineage .lv .ns{display:flex;flex-wrap:wrap;gap:8px}
-.lineage .lv em{font-style:normal;color:#8EA0C2;width:96px;flex:none}
+.lineage .lv em{font-style:normal;color:#8EA0C2;width:88px;flex:none}
 .lineage .node{border:1px solid #3A4A6B;border-radius:6px;padding:4px 9px;background:#1C2B4A}
 .lineage .node.m{border-color:#2FA36B;color:#B8F0D2}
-.lineage .arrow{color:#5C6E92;padding-left:106px;line-height:1}
+.lineage .arrow{color:#5C6E92;padding-left:98px;line-height:1}
 
 /* project rows */
 .projects{border-top:1px solid var(--line)}
@@ -114,7 +115,7 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);l
 /* experience timeline */
 .timeline{position:relative;margin-left:8px;border-left:2px solid var(--line);padding-left:32px}
 .job{position:relative;padding-bottom:40px}
-.job::before{content:"";position:absolute;left:-40px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--page);border:3px solid var(--green)}
+.job::before{content:"";position:absolute;left:-40px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--band);border:3px solid var(--green)}
 .job .when{color:var(--muted);font-size:15px}
 .job h3{font-family:var(--display);font-size:24px;margin:2px 0 4px;font-weight:700}
 .job .at{font-weight:500;margin:0 0 12px}
@@ -123,16 +124,22 @@ h2{font-family:var(--display);font-weight:700;font-size:clamp(30px,3.4vw,42px);l
 .job li b{color:var(--ink);font-weight:600}
 
 /* skills */
+.split{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.split .sub{margin-bottom:0}
+.rows{margin:0;border-top:1px solid var(--line)}
+.rows div{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.rows dt{font-weight:600}
+.rows dd{margin:0;color:var(--muted)}
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}
 .skills h3{font-family:var(--display);font-size:20px;margin:0 0 10px}
 .skills p{margin:0;color:var(--muted)}
-.cert{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
+.cert{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px}
 .cert div{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 18px}
 .cert b{display:block;font-weight:600}
 .cert span{color:var(--muted);font-size:14px}
 
 /* contact */
-.contact{background:var(--ink);color:#fff;border-radius:16px;padding:56px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin:72px 0 40px}
+.contact{background:var(--ink);color:#fff;border-radius:16px;padding:56px;margin-top:96px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;margin:72px 0 40px}
 .contact h2{color:#fff;margin:0;flex:1 1 360px}
 .contact .btn{border-color:#fff;color:#fff}
 .contact .btn:hover{background:#fff;color:var(--ink)}
@@ -143,12 +150,12 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
   .hero{grid-template-columns:1fr;gap:40px;padding-top:24px}
   .feature{grid-template-columns:1fr}
   .proj{grid-template-columns:1fr;gap:12px}
-  .skills{grid-template-columns:1fr 1fr}
+  .split{grid-template-columns:1fr;gap:24px}
   .nav a.l{display:none}
 }
 @media (max-width:560px){
   .wrap{padding:0 18px}
-  .skills{grid-template-columns:1fr}
+  .rows div{grid-template-columns:1fr;gap:4px}
   .feature .txt,.lineage,.contact{padding:26px}
   .grid{font-size:12px}
   .grid .hide-s{display:none}
@@ -267,7 +274,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
     </div>
   </section>
 
-  <section class="block" id="experience">
+  <section class="block band" id="experience">
     <h2>Experience</h2>
     <p class="sub">From a McDonald's crew at 16 to building data products for a European logistics network.</p>
     <div class="timeline">
@@ -301,15 +308,16 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
   </section>
 
   <section class="block" id="skills">
-    <h2>What I work with</h2>
-    <p class="sub">Tools I've used in production at work or in the public projects above.</p>
-    <div class="skills">
-      <div><h3>Data</h3><p>SQL, Snowflake, dbt Core, DuckDB, Python and pandas, ETL and ELT, data modelling, data testing</p></div>
-      <div><h3>Cloud</h3><p>AWS Lambda, API Gateway, S3, CloudFront, Cognito and IAM; Azure Data Factory, Blob Storage and VMs</p></div>
-      <div><h3>BI and automation</h3><p>Power BI and DAX, Tableau, Power Automate, scheduled jobs with alerting</p></div>
-      <div><h3>DevOps</h3><p>Git, GitHub Actions CI, Terraform</p></div>
-      <div><h3>AI</h3><p>LLM agents and tool calling, Claude Code, YOLOv8 and EasyOCR</p></div>
-      <div><h3>Web</h3><p>Next.js, TypeScript, HTML, CSS and JavaScript</p></div>
+    <div class="split">
+      <div><h2>What I work with</h2><p class="sub">Tools I've used in production at work or in the public projects above.</p></div>
+      <dl class="rows">
+        <div><dt>Data</dt><dd>SQL, Snowflake, dbt Core, DuckDB, Python and pandas, ETL and ELT, data modelling and testing</dd></div>
+        <div><dt>Cloud</dt><dd>AWS Lambda, API Gateway, S3, CloudFront, Cognito and IAM; Azure Data Factory, Blob Storage and VMs</dd></div>
+        <div><dt>BI and automation</dt><dd>Power BI and DAX, Tableau, Power Automate, scheduled jobs with alerting</dd></div>
+        <div><dt>DevOps</dt><dd>Git, GitHub Actions CI, Terraform</dd></div>
+        <div><dt>AI</dt><dd>LLM agents and tool calling, Claude Code, YOLOv8 and EasyOCR</dd></div>
+        <div><dt>Web</dt><dd>Next.js, TypeScript, HTML, CSS and JavaScript</dd></div>
+      </dl>
     </div>
     <div class="cert">
       <div><b>AWS Certified Solutions Architect - Associate</b><span>Amazon Web Services, 2026</span></div>
@@ -363,7 +371,7 @@ footer{color:var(--muted);font-size:14px;padding:0 0 40px}
     await wait(700);
     built = true; run.disabled = false; run.textContent = "Run again";
     showTab("mart");
-    log.textContent = "52 tests passed, 3 hubs"; log.className = "log ok";
+    log.textContent = "52 tests passed"; log.className = "log ok";
   }
 
   function reset() {
